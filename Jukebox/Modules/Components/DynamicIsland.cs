@@ -247,6 +247,10 @@ namespace Jukebox.Modules.Components
             float scale = Mathf.Min(screenSize.x / ReferenceResolution.x,
                 screenSize.y / ReferenceResolution.y);
             rectTransform.Value.localScale = new Vector3(scale, scale, 1f);
+            foreach (var toggle in GetComponentsInChildren<BoolConfigOption>(true))
+            {
+                toggle.length.Value *= scale;
+            }
         }
 
         public enum States
